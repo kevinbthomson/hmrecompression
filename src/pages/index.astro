@@ -1,4 +1,7 @@
 ---
+import { sanityClient } from "sanity:client";
+const siteSettings = await sanityClient.fetch(`*[_type == "siteSettings"]`);
+const site = siteSettings[0];
 ---
 
 <html lang="en">
@@ -8,13 +11,13 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{site.title}</title>
 	</head>
 	<body>
-		<h1>HM Recompression</h1>
+		<h1>{site.title}</h1>
 
-		<h2>Haywood Thomson, RN, DMT, PRESIDENT
+		<p>{site.description}</p>
 
-		</h2>
+		<h2>Haywood Thomson, RN, DMT, PRESIDENT</h2>
 	</body>
 </html>

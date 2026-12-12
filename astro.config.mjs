@@ -9,7 +9,8 @@ export default defineConfig({
   integrations: [
     sanity({
       projectId: '1p13libn',
-      dataset: 'production'
+      dataset: 'production',
+      studioBasePath: '/admin'
     }),
     react()
   ]

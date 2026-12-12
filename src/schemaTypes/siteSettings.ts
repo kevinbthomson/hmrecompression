@@ -42,9 +42,9 @@ export const siteSettings = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: 'instagram',
-      title: 'Instagram name',
-      type: 'string',
+      name: 'linkedin',
+      title: 'Linkedin',
+      type: 'url',
       validation: (rule) => rule.required(),
     }),
     defineField({
