@@ -1,0 +1,113 @@
+---
+import ServiceCard from './ServiceCard.astro';
+import type { ServicesContent } from '../lib/homePage';
+
+interface Props {
+  content?: ServicesContent | null;
+}
+
+const { content } = Astro.props;
+const services = content?.items?.map((service) => ({
+  number: service.category ?? '',
+  symbol: service.symbol ?? '',
+  title: (service.title ?? '').split('\n'),
+  description: service.description ?? '',
+  linkText: service.action?.label ?? 'Discuss your requirements',
+  linkHref: service.action?.href ?? '#contact',
+})) ?? [
+  {
+    number: '01 / EQUIPMENT',
+    symbol: '\u25ce',
+    title: ['On-site', 'recompression'],
+    description:
+      'Turnkey hyperbaric chamber solutions with Diver Medics and 24-hour physician support at your job site.',
+    linkText: 'Discuss your requirements',
+  },
+  {
+    number: '02 / OPERATIONS',
+    symbol: '\u224b',
+    title: ['Diving &', 'tunneling support'],
+    description:
+      'Support for mixed-gas diving, surface decompression on oxygen, and tunneling hyperbaric interventions.',
+    linkText: 'Plan operational support',
+  },
+  {
+    number: '03 / EXPERTISE',
+    symbol: '+',
+    title: ['Training &', 'consultation'],
+    description:
+      'Dive medicine training, phone consultation, altitude diving guidance, and custom diving tables.',
+    linkText: 'Speak with our team',
+  },
+];
+---
+
+<section
+  class="section services"
+  id="services"
+  aria-labelledby="services-title"
+>
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">{content?.eyebrow ?? '01 / What we do'}</p>
+        <h2 id="services-title">
+          {content?.heading ?? 'SPECIALIZED SUPPORT.\nONE TRUSTED TEAM.'}
+        </h2>
+      </div>
+      <p>
+        {content?.description ??
+          'From planning through field operations, we bring hyperbaric equipment and diving medical expertise together.'}
+      </p>
+    </div>
+
+    <div class="service-grid">
+      {services.map((service) => (
+        <ServiceCard {...service} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  h2 {
+    white-space: pre-line;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 45px;
+  }
+
+  .section-heading > p {
+    max-width: 340px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.0625rem;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  @media (max-width: 760px) {
+    .section-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section-heading > p {
+      max-width: 480px;
+    }
+
+    .service-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

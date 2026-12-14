@@ -1,0 +1,72 @@
+---
+import { sanityClient } from 'sanity:client';
+import { defineQuery } from 'groq';
+import type { ComponentProps } from 'astro/types';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import TeamMember from '../components/TeamMember.astro';
+
+const TEAM_MEMBERS_QUERY = defineQuery(/* groq */ `
+  *[_type == "teamMember"] | order(sortOrder asc, name asc) {
+    name,
+    role,
+    category,
+    description,
+    sortOrder
+  }
+`);
+
+const people = await sanityClient
+  .withConfig({ useCdn: false, perspective: 'published' })
+  .fetch<ComponentProps<typeof TeamMember>[]>(TEAM_MEMBERS_QUERY);
+---
+
+<Layout
+  title="People | HM Recompression Services"
+  description="Meet the physicians, Diver Medics, and leadership behind HM Recompression Services."
+>
+  <PageHero
+    id="people-title"
+    eyebrow="People"
+    title={['THE PEOPLE', 'ON THE JOB.']}
+    description="Physicians, Diver Medics, and the people who keep every mobilization organized. Field experience first."
+  />
+
+  <section class="section people-section" aria-label="Team">
+    <div class="container">
+      {
+        people.length > 0 ? (
+          <ul class="people-grid">
+            {people.map((person) => (
+              <TeamMember {...person} />
+            ))}
+          </ul>
+        ) : (
+          <p>Team information will be available soon.</p>
+        )
+      }
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .people-section {
+    padding-top: 28px;
+  }
+
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin: 36px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (max-width: 760px) {
+    .people-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+  }
+</style>

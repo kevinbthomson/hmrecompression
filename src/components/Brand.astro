@@ -1,0 +1,70 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<a
+  class:list={['brand', { compact }]}
+  href="/"
+  aria-label="HM Recompression Services home"
+>
+  <span class="brand-mark" aria-hidden="true">
+    HM<span>+</span>
+  </span>
+  <span class="brand-name">
+    RECOMPRESSION
+    <br />
+    SERVICES
+  </span>
+</a>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-mark {
+    position: relative;
+    padding-right: 12px;
+    font-family: var(--display);
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.07em;
+  }
+
+  .brand-mark span {
+    position: absolute;
+    top: -1px;
+    right: 0;
+    color: var(--accent);
+    font: 700 1.3rem var(--body);
+  }
+
+  .brand-name {
+    padding-left: 12px;
+    border-left: 1px solid var(--line);
+    font-size: 0.64rem;
+    line-height: 1.5;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .brand.compact .brand-mark {
+    font-size: 2.2rem;
+  }
+
+  .brand.compact .brand-name {
+    font-size: 0.64rem;
+  }
+
+  @media (max-width: 760px) {
+    .brand-mark {
+      font-size: 2.4rem;
+    }
+  }
+</style>

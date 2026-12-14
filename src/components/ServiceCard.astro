@@ -1,0 +1,109 @@
+---
+interface Props {
+  number: string;
+  symbol: string;
+  title: string[];
+  description: string;
+  linkText: string;
+  linkHref?: string;
+}
+const {
+  number,
+  symbol,
+  title,
+  description,
+  linkText,
+  linkHref = '#contact',
+} = Astro.props;
+---
+
+<article class="service-card">
+  <span class="service-number">{number}</span>
+  <span class="service-symbol" aria-hidden="true">
+    {symbol}
+  </span>
+  <h3>{title.join('\n')}</h3>
+  <p>{description}</p>
+  <a href={linkHref}>{linkText}</a>
+</article>
+
+<style>
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    transition: border-color 0.2s ease;
+  }
+
+  .service-card:hover {
+    border-color: var(--accent);
+  }
+
+  .service-number {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  .service-symbol {
+    margin-block: 25px 22px;
+    color: var(--accent);
+    font-size: 2.7rem;
+    line-height: 1;
+  }
+
+  .service-card h3 {
+    white-space: pre-line;
+    margin-bottom: 18px;
+    font-size: 1.5rem;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+  }
+
+  .service-card p {
+    margin-bottom: 28px;
+    color: var(--muted);
+    font-size: 1.0625rem;
+  }
+
+  .service-card a {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .service-card a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 1050px) {
+    .service-card {
+      padding: 24px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .service-card {
+      padding: 30px;
+    }
+
+    .service-symbol {
+      margin-block: 22px;
+    }
+
+    .service-card h3 {
+      white-space: normal;
+    }
+  }
+</style>

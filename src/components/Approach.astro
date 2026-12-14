@@ -1,0 +1,129 @@
+---
+import type { ApproachContent } from '../lib/homePage';
+
+interface Props {
+  eyebrow?: string;
+  intro?: string;
+  content?: ApproachContent | null;
+}
+
+const {
+  eyebrow = '02 / What drives us',
+  intro = 'Your operation depends on doing things right. So does ours.',
+  content,
+} = Astro.props;
+
+const values = content?.values ?? [
+  {
+    title: 'Integrity, without exception.',
+    description: 'Honest communication and transparency in every engagement.',
+  },
+  {
+    title: 'Safety, before everything.',
+    description: 'We never cut corners or take risks for the sake of profit.',
+  },
+  {
+    title: 'Responsibility, from day one.',
+    description:
+      'We take ownership of issues and work quickly toward resolution.',
+  },
+];
+---
+
+<section
+  class="approach section"
+  id="approach"
+  aria-labelledby="approach-title"
+>
+  <div class="container approach-grid">
+    <div>
+      <p class="eyebrow">{content?.eyebrow ?? eyebrow}</p>
+      <h2 id="approach-title">
+        {content?.heading ?? 'NO SHORTCUTS.\nNO COMPROMISE.'}
+      </h2>
+      <p class="approach-intro">
+        {content?.description ?? intro}
+      </p>
+    </div>
+
+    <div class="values">
+      {
+        values.map((value, index) => (
+          <article class="value">
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{value.title}</h3>
+              <p>{value.description}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  h2 {
+    white-space: pre-line;
+  }
+
+  .approach {
+    background: #e6edf6;
+  }
+
+  .approach-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+  }
+
+  .approach-intro {
+    max-width: 320px;
+    margin: 28px 0 0;
+    font-size: 1.125rem;
+    color: var(--muted);
+  }
+
+  .value {
+    display: flex;
+    gap: 25px;
+    padding-block: 25px;
+    border-bottom: 1px solid #c7d5e5;
+  }
+
+  .value:first-child {
+    padding-top: 0;
+  }
+
+  .value > span {
+    padding-top: 4px;
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .value h3 {
+    margin-bottom: 9px;
+    font-size: 1.1875rem;
+    letter-spacing: -0.025em;
+  }
+
+  .value p {
+    margin: 0;
+    font-size: 1.0625rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 1050px) {
+    .approach-grid {
+      gap: 45px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .approach-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+</style>

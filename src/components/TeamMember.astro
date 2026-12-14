@@ -1,0 +1,21 @@
+---
+import PersonCard from './PersonCard.astro';
+
+interface Props {
+  name: string;
+  role: string;
+  category: string;
+  description: string;
+  sortOrder: number;
+}
+
+const { name, role, category, description, sortOrder } = Astro.props;
+---
+
+<PersonCard
+  name={name}
+  role={role}
+  category={category}
+  description={description}
+  number={String(sortOrder).padStart(2, '0')}
+/>

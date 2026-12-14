@@ -1,0 +1,290 @@
+---
+import Brand from './Brand.astro';
+
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <Brand />
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+    >
+      <span class="menu-toggle-label">Menu</span>
+      <span class="menu-toggle-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <button class="menu-close" type="button">
+        Close <span aria-hidden="true">×</span>
+      </button>
+      <a href="/" aria-current={pathname === '/' ? 'page' : undefined}>
+        Home
+      </a>
+      <a
+        href="/about"
+        aria-current={pathname === '/about' ? 'page' : undefined}
+      >
+        About
+      </a>
+      <a
+        href="/people"
+        aria-current={pathname === '/people' ? 'page' : undefined}
+      >
+        People
+      </a>
+      <a class="button button-small" href="/#contact">
+        Discuss your project
+      </a>
+    </nav>
+  </div>
+  <div class="nav-backdrop"></div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.querySelector<HTMLElement>('.site-nav');
+  const closeButton = document.querySelector<HTMLButtonElement>('.menu-close');
+  const backdrop = document.querySelector('.nav-backdrop');
+  const mobileQuery = window.matchMedia('(max-width: 900px)');
+
+  if (toggle && nav && closeButton && backdrop) {
+    const setOpen = (open: boolean) => {
+      const mobile = mobileQuery.matches;
+      const isOpen = mobile && open;
+
+      nav.classList.toggle('is-open', isOpen);
+      backdrop.classList.toggle('is-open', isOpen);
+      document.body.classList.toggle('nav-open', isOpen);
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+
+      if (mobile && !isOpen) nav.setAttribute('inert', '');
+      else nav.removeAttribute('inert');
+
+      if (isOpen) closeButton.focus();
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    closeButton.addEventListener('click', () => {
+      setOpen(false);
+      toggle.focus();
+    });
+
+    backdrop.addEventListener('click', () => {
+      setOpen(false);
+      toggle.focus();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!nav.classList.contains('is-open')) return;
+
+      if (event.key === 'Escape') {
+        setOpen(false);
+        toggle.focus();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const focusable = [...nav.querySelectorAll<HTMLElement>('a, button')];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!mobileQuery.matches) return;
+        setOpen(false);
+        toggle.focus();
+      });
+    });
+
+    mobileQuery.addEventListener('change', () => setOpen(false));
+    setOpen(false);
+  }
+</script>
+
+<style>
+  .header-inner {
+    min-height: 106px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .menu-toggle,
+  .menu-close {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: 700 0.875rem/1 var(--body);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .menu-toggle {
+    padding: 8px 0 8px 8px;
+  }
+
+  .menu-toggle-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 22px;
+    height: 12px;
+  }
+
+  .menu-toggle-icon span {
+    display: block;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .menu-close span {
+    color: var(--accent);
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    font-size: 1rem;
+  }
+
+  .site-nav > a:not(.button):hover {
+    color: var(--accent);
+  }
+
+  .site-nav a[aria-current='page'] {
+    color: var(--accent);
+  }
+
+  .nav-backdrop {
+    display: none;
+  }
+
+  @media (max-width: 1050px) {
+    .site-nav {
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .menu-toggle {
+      display: inline-flex;
+    }
+
+    .menu-close {
+      display: inline-flex;
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      color: var(--white);
+    }
+
+    .site-nav {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 50;
+      visibility: hidden;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 6px;
+      width: min(380px, 88vw);
+      height: 100dvh;
+      margin: 0;
+      padding: 96px 32px 36px;
+      background: var(--ink);
+      color: var(--white);
+      transform: translateX(100%);
+      transition:
+        transform 0.35s ease,
+        visibility 0s linear 0.35s;
+    }
+
+    .site-nav.is-open {
+      visibility: visible;
+      transform: translateX(0);
+      transition:
+        transform 0.35s ease,
+        visibility 0s;
+    }
+
+    .site-nav > a:not(.button) {
+      font-family: var(--display);
+      font-size: clamp(2.4rem, 8vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .site-nav > a:not(.button):hover,
+    .site-nav a[aria-current='page'] {
+      color: var(--accent-light);
+    }
+
+    .site-nav :global(.button) {
+      width: 100%;
+      margin-top: 28px;
+    }
+
+    .nav-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      visibility: hidden;
+      background: #142d4e80;
+      opacity: 0;
+      transition:
+        opacity 0.35s ease,
+        visibility 0s linear 0.35s;
+    }
+
+    .nav-backdrop.is-open {
+      visibility: visible;
+      opacity: 1;
+      transition:
+        opacity 0.35s ease,
+        visibility 0s;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .header-inner {
+      min-height: 84px;
+      flex-wrap: nowrap;
+      padding-block: 16px;
+      gap: 16px;
+    }
+  }
+</style>

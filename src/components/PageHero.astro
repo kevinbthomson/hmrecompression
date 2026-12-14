@@ -1,0 +1,41 @@
+---
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: [string, string];
+  description: string;
+}
+
+const { id, eyebrow, title, description } = Astro.props;
+---
+
+<section class="page-hero" aria-labelledby={id}>
+  <div class="container">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 id={id}>
+      {title[0]}
+      <br />
+      {title[1]}
+    </h1>
+    <p class="lede">{description}</p>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding-block: 42px 8px;
+  }
+
+  h1 {
+    max-width: 12ch;
+    margin-bottom: 22px;
+    font-size: clamp(3.4rem, 7vw, 6.2rem);
+  }
+
+  .lede {
+    max-width: 38rem;
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 1.1875rem;
+  }
+</style>

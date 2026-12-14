@@ -1,0 +1,49 @@
+---
+import Brand from './Brand.astro';
+---
+
+<footer>
+  <div class="container footer-inner">
+    <Brand compact />
+    <p>Integrity. Safety. Responsibility.</p>
+    <a href="#main">
+      Back to top <span aria-hidden="true">↑</span>
+    </a>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-block: 30px;
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .footer-inner p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .footer-inner > a:last-child {
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 760px) {
+    .footer-inner {
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner p {
+      width: 100%;
+      order: 1;
+    }
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Approach from '../components/Approach.astro';
+
+const facts = [
+  'Founded in 2018',
+  'ADCI audited member',
+  'Fully insured and TWIC ready',
+  'DOT, PVHO, ASME, UHMS, USACE, IMCA, NORSOK, and U.S. Navy standards',
+];
+---
+
+<Layout
+  title="About | HM Recompression Services"
+  description="HM Recompression Services mobilizes hyperbaric chambers, Diver Medics, and physician support to commercial diving and tunneling job sites."
+>
+  <PageHero
+    id="about-title"
+    eyebrow="About"
+    title={['SUPPORT THAT', 'SHOWS UP.']}
+    description="HM Recompression Services brings hyperbaric chambers, certified Diver Medics, and physician support to the job site — so the medical resources a dive operation needs are already there."
+  />
+
+  <section class="section" aria-labelledby="story-title">
+    <div class="container story">
+      <div>
+        <p class="eyebrow">Who we are</p>
+        <h2 id="story-title">
+          ONE TEAM.
+          <br />
+          YOUR SITE.
+        </h2>
+        <p>
+          Based in Seabrook, Texas, we mobilize for commercial diving and tunneling
+          work. Chambers are staffed during operations and available after hours
+          for treatment. A physician is on call around the clock.
+        </p>
+        <p>
+          Surface decompression on oxygen, mixed-gas diving, and tunneling hyperbaric
+          interventions sit with the same crew. We also provide dive medicine
+          training, phone consultation, altitude diving guidance, and custom diving
+          tables.
+        </p>
+      </div>
+
+      <ul class="fact-list" aria-label="Company facts">
+        {
+          facts.map((fact, index) => (
+            <li>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              {fact}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Approach
+    eyebrow="What drives us"
+    intro="Our client’s success is our success. The work is built on three commitments."
+  />
+</Layout>
+
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 72px;
+    align-items: start;
+  }
+
+  .story p {
+    color: var(--muted);
+    font-size: 1.0625rem;
+  }
+
+  .story h2 {
+    margin-bottom: 18px;
+  }
+
+  .fact-list {
+    display: grid;
+    gap: 0;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fact-list li {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 18px;
+    padding-block: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .fact-list li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .fact-list span {
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  @media (max-width: 760px) {
+    .story {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .fact-list li {
+      grid-template-columns: 72px 1fr;
+    }
+  }
+</style>

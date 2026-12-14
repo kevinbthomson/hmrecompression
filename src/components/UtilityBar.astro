@@ -1,0 +1,43 @@
+<div class="utility-bar">
+  <div class="container utility-inner">
+    <span>
+      <span class="status-dot"></span> 24-hour emergency service
+    </span>
+    <a href="tel:+14077828336">407 782 8336</a>
+  </div>
+</div>
+
+<style>
+  .utility-bar {
+    background: var(--ink);
+    color: var(--white);
+    font-size: 0.875rem;
+  }
+
+  .utility-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 36px;
+    padding-block: 8px;
+  }
+
+  .utility-inner > span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .utility-inner a {
+    font-weight: 600;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-light);
+  }
+</style>
