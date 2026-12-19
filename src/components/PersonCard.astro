@@ -11,6 +11,7 @@ const { number, category, name, role, description } = Astro.props;
 ---
 
 <li class="person">
+  <slot />
   <span class="person-number">{number} / {category}</span>
   <h2>{name}</h2>
   <p class="role">{role}</p>

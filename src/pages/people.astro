@@ -21,8 +21,9 @@ const PEOPLE_PAGE_QUERY = defineQuery(`
 `);
 
 const TEAM_MEMBERS_QUERY = defineQuery(/* groq */ `
-  *[_type == "teamMember"] | order(sortOrder asc, name asc) {
+  *[_type == "teamMember" && active == true] | order(sortOrder asc, name asc) {
     name,
+    image { asset, crop, hotspot, alt },
     role,
     category,
     description,

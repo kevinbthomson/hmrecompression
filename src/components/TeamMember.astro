@@ -1,15 +1,32 @@
 ---
+import { createImageUrlBuilder } from '@sanity/image-url';
+import { sanityClient } from 'sanity:client';
 import PersonCard from './PersonCard.astro';
 
 type Props = {
   name: string;
+  image?: {
+    asset?: { _ref: string } | null;
+    crop?: { top: number; bottom: number; left: number; right: number };
+    hotspot?: { x: number; y: number; width: number; height: number };
+    alt?: string | null;
+  } | null;
   role: string;
   category: string;
   description: string;
   sortOrder: number;
 }
 
-const { name, role, category, description, sortOrder } = Astro.props;
+const { name, image, role, category, description, sortOrder } = Astro.props;
+const imageUrl = image?.asset?._ref
+  ? createImageUrlBuilder(sanityClient)
+      .image(image)
+      .width(800)
+      .height(800)
+      .fit('crop')
+      .auto('format')
+      .url()
+  : undefined;
 ---
 
 <PersonCard
@@ -18,4 +35,27 @@ const { name, role, category, description, sortOrder } = Astro.props;
   category={category}
   description={description}
   number={String(sortOrder).padStart(2, '0')}
-/>
+>
+  {
+    imageUrl && (
+      <img
+        src={imageUrl}
+        alt={image?.alt ?? name}
+        width="800"
+        height="800"
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  }
+</PersonCard>
+
+<style>
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin-bottom: 24px;
+  }
+</style>

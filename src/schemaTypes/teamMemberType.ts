@@ -7,9 +7,28 @@ export const teamMemberType = defineType({
   icon: UserIcon,
   fields: [
     defineField({
+      name: 'active',
+      type: 'boolean',
+      description: 'Show this team member on the People page.',
+      initialValue: false,
+    }),
+    defineField({
       name: 'name',
       type: 'string',
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'image',
+      type: 'image',
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alternative text',
+          type: 'string',
+          description: 'Describe the image. Defaults to the team member’s name.',
+        }),
+      ],
     }),
     defineField({
       name: 'role',
@@ -59,6 +78,7 @@ export const teamMemberType = defineType({
     select: {
       title: 'name',
       subtitle: 'role',
+      media: 'image',
     },
   },
 });
