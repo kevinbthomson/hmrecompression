@@ -19,6 +19,23 @@ export const pageType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'headerImage',
+      type: 'image',
+      description: 'Image displayed in the page header.',
+      options: {
+        hotspot: true,
+      },
+      fields: [
+        defineField({
+          name: 'alt',
+          type: 'string',
+          title: 'Alternative Text',
+          validation: (rule) =>
+            rule.required().warning('Add alternative text to describe the image.'),
+        }),
+      ],
+    }),
+    defineField({
       name: 'photo',
       type: 'image',
       title: 'Photo',

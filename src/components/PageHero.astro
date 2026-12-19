@@ -1,29 +1,63 @@
 ---
-interface Props {
+type Props = {
   id: string;
   eyebrow: string;
   title: [string, string];
   description: string;
+  image?: {
+    src: string;
+    alt: string;
+  };
 }
 
-const { id, eyebrow, title, description } = Astro.props;
+const { id, eyebrow, title, description, image } = Astro.props;
 ---
 
 <section class="page-hero" aria-labelledby={id}>
-  <div class="container">
-    <p class="eyebrow">{eyebrow}</p>
-    <h1 id={id}>
-      {title[0]}
-      <br />
-      {title[1]}
-    </h1>
-    <p class="lede">{description}</p>
+  <div class:list={['container', { 'page-hero-grid': image }]}>
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h1 id={id}>
+        {title[0]}
+        <br />
+        {title[1]}
+      </h1>
+      <p class="lede">{description}</p>
+    </div>
+    {
+      image && (
+        <img
+          class="header-image"
+          src={image.src}
+          alt={image.alt}
+          width="1200"
+          height="900"
+          fetchpriority="high"
+        />
+      )
+    }
   </div>
 </section>
 
 <style>
   .page-hero {
     padding-block: 42px 8px;
+  }
+
+  .page-hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .header-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #294b70;
   }
 
   h1 {
@@ -37,5 +71,12 @@ const { id, eyebrow, title, description } = Astro.props;
     margin-bottom: 0;
     color: var(--muted);
     font-size: 1.1875rem;
+  }
+
+  @media (max-width: 760px) {
+    .page-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
   }
 </style>

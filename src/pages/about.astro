@@ -1,7 +1,37 @@
 ---
+import { createImageUrlBuilder } from '@sanity/image-url';
+import { defineQuery } from 'groq';
+import { sanityClient } from 'sanity:client';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Approach from '../components/Approach.astro';
+
+type AboutPage = {
+  headerImage?: {
+    asset?: { _ref: string } | null;
+    alt?: string | null;
+  } | null;
+};
+
+const ABOUT_PAGE_QUERY = defineQuery(`
+  *[_type == "page" && slug.current == "about"][0] {
+    headerImage { asset, crop, hotspot, alt }
+  }
+`);
+
+const page = await sanityClient
+  .withConfig({ useCdn: false, perspective: 'published' })
+  .fetch<AboutPage | null>(ABOUT_PAGE_QUERY);
+const headerImage = page?.headerImage;
+const imageUrl = headerImage?.asset?._ref
+  ? createImageUrlBuilder(sanityClient)
+      .image(headerImage)
+      .width(1200)
+      .height(900)
+      .fit('crop')
+      .auto('format')
+      .url()
+  : 'https://hmrecompression.com/wp-content/uploads/2020/01/cropped-IMG_4944.jpg';
 
 const facts = [
   'Founded in 2018',
@@ -20,6 +50,10 @@ const facts = [
     eyebrow="About"
     title={['SUPPORT THAT', 'SHOWS UP.']}
     description="HM Recompression Services brings hyperbaric chambers, certified Diver Medics, and physician support to the job site — so the medical resources a dive operation needs are already there."
+    image={{
+      src: imageUrl,
+      alt: headerImage?.asset?._ref ? (headerImage.alt ?? '') : '',
+    }}
   />
 
   <section class="section" aria-labelledby="story-title">
